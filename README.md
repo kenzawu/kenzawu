@@ -61,3 +61,4 @@ python manage.py createsuperuser
 - Статистика: количество броней по аудиториям и доля отмен за период.
 
 - Адаптивная вёрстка, сообщения об ошибках и подтверждения действий.# booking-system_PRACTICA2026
+# Booking_Practita2026
