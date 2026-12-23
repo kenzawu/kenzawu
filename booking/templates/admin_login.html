@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Вход администратора{% endblock %}
+
+{% block content %}
+<h1>Вход администратора</h1>
+
+{% if messages %}
+  {% for m in messages %}<div class="alert alert-{{ m.tags }}">{{ m }}</div>{% endfor %}
+{% endif %}
+
+<form method="post" class="board-form" style="max-width:440px">
+  {% csrf_token %}
+  <input type="hidden" name="next" value="{{ next }}">
+  <div class="form-row">
+    <label>Имя пользователя</label>
+    <input type="text" name="username" required autofocus>
+  </div>
+  <div class="form-row">
+    <label>Пароль</label>
+    <input type="password" name="password" required>
+  </div>
+  <button type="submit" class="btn btn-primary">Войти как администратор</button>
+</form>
+
+<p class="muted" style="margin-top:14px">
+  Обычный пользователь? <a href="{% url 'login' %}">Обычный вход</a>
+</p>
+{% endblock %}

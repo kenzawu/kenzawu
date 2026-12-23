@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Мои бронирования{% endblock %}
+
+{% block content %}
+<h1>Мои бронирования</h1>
+
+<div class="cards-grid">
+  {% for b in bookings %}
+  <div class="sticker {% if b.status == 'cancelled' %}sticker-cancelled{% endif %}">
+    <div class="sticker-top">{{ b.date|date:"d.m.Y" }} · {% if b.status == 'cancelled' %}отменено{% else %}активно{% endif %}</div>
+    <div class="sticker-time">{{ b.start|time:"H:i" }}–{{ b.end|time:"H:i" }}</div>
+    {% if b.room %}<div class="sticker-line">Аудитория {{ b.room.name }}</div>{% endif %}
+    {% if b.equipment %}<div class="sticker-line">Оборудование: {{ b.equipment.name }}</div>{% endif %}
+    {% if b.status != 'cancelled' %}
+    <div class="sticker-actions">
+      <a class="btn btn-sm" href="{% url 'edit' b.id %}">Изменить</a>
+      <a class="btn btn-danger btn-sm" href="{% url 'cancel' b.id %}">Отменить</a>
+    </div>
+    {% endif %}
+  </div>
+  {% empty %}
+  <div class="card muted" style="text-align:center">Бронирований пока нет</div>
+  {% endfor %}
+</div>
+{% endblock %}

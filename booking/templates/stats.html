@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Статистика{% endblock %}
+
+{% block content %}
+<h1>Статистика</h1>
+
+<form class="filters" method="get">
+  <div class="form-row">
+    <label>С</label>
+    {{ period_form.date_from }}
+  </div>
+  <div class="form-row">
+    <label>По</label>
+    {{ period_form.date_to }}
+  </div>
+  <div class="form-row actions">
+    <button class="btn btn-primary">Показать</button>
+  </div>
+</form>
+
+<div class="cards-grid" style="margin-bottom:20px">
+  <div class="sticker">
+    <div class="sticker-top">Всего броней</div>
+    <div class="sticker-time">{{ total }}</div>
+  </div>
+  <div class="sticker">
+    <div class="sticker-top">Отменено</div>
+    <div class="sticker-time">{{ cancelled }}</div>
+  </div>
+  <div class="sticker">
+    <div class="sticker-top">Доля отмен</div>
+    <div class="sticker-time">{{ cancel_rate }}%</div>
+  </div>
+</div>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>Аудитория</th><th>Бронирований</th><th>Отменено</th></tr>
+    </thead>
+    <tbody>
+      {% for row in per_room %}
+      <tr>
+        <td><strong>{{ row.room__name }}</strong></td>
+        <td>{{ row.total }}</td>
+        <td>{{ row.cancelled }}</td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="3" class="muted" style="text-align:center;padding:24px">Нет данных</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

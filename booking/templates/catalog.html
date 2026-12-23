@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}Каталог{% endblock %}
+
+{% block content %}
+<h1>Где свободно сегодня?</h1>
+
+<form class="filters" method="get">
+  <div class="form-row">
+    <label>Тип</label>
+    <select name="type">
+      <option value="rooms" {% if request.GET.type == 'rooms' or not request.GET.type %}selected{% endif %}>Аудитории</option>
+      <option value="equipment" {% if request.GET.type == 'equipment' %}selected{% endif %}>Оборудование</option>
+    </select>
+  </div>
+  <div class="form-row">
+    <label>Мест от</label>
+    <input type="number" name="min_capacity" min="1" value="{{ request.GET.min_capacity }}">
+  </div>
+  <div class="form-row">
+    <label>Оснащение / название</label>
+    <input type="text" name="q" value="{{ request.GET.q }}">
+  </div>
+  <div class="form-row">
+    <label>Дата</label>
+    <input type="date" name="date" value="{{ request.GET.date }}">
+  </div>
+  <div class="form-row">
+    <label>С</label>
+    <input type="time" name="time_from" value="{{ request.GET.time_from }}">
+  </div>
+  <div class="form-row">
+    <label>До</label>
+    <input type="time" name="time_to" value="{{ request.GET.time_to }}">
+  </div>
+  <div class="form-row actions">
+    <button class="btn btn-primary">Найти</button>
+  </div>
+</form>
+
+{% if rooms %}
+<div class="board">
+  <div class="board-timeline">
+    <span>8:00</span><span>10:00</span><span>12:00</span><span>14:00</span><span>16:00</span><span>18:00</span><span>20:00</span>
+  </div>
+
+  {% for room in rooms %}
+  <div class="board-row">
+    <div class="board-room">
+      <div class="room-big">{{ room.name }}</div>
+      <div class="room-sub">{{ room.capacity }} мест · {{ room.location }}</div>
+    </div>
+    <div class="board-slots">
+      <a class="slot free" href="{% url 'new' %}?room={{ room.id }}">свободно</a>
+      <a class="slot busy" href="{% url 'room' room.id %}">занято</a>
+      <a class="slot free" href="{% url 'new' %}?room={{ room.id }}">свободно</a>
+      <a class="slot busy" href="{% url 'room' room.id %}">занято</a>
+      <a class="slot free" href="{% url 'new' %}?room={{ room.id }}">свободно</a>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+{% if equipment %}
+<h2 style="margin-top:28px">Оборудование</h2>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Инв. номер</th>
+        <th>Название</th>
+        <th>Категория</th>
+        <th>Состояние</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for e in equipment %}
+      <tr>
+        <td><strong>{{ e.inventory_no|default:"—" }}</strong></td>
+        <td>{{ e.name }}</td>
+        <td>{{ e.category }}</td>
+        <td>{{ e.condition|default:"—" }}</td>
+        <td style="text-align:right">
+          <a class="btn btn-primary btn-sm" href="{% url 'new' %}?equipment={{ e.id }}">Забронировать</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
+{% endblock %}

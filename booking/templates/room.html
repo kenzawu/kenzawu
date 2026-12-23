@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}{{ room.name }}{% endblock %}
+
+{% block content %}
+<h1>{{ room.name }}</h1>
+
+<div class="card" style="margin-bottom:20px">
+  <p><strong>Вместимость:</strong> {{ room.capacity }} мест</p>
+  <p><strong>Расположение:</strong> {{ room.location }}</p>
+  <p><strong>Оснащение:</strong> {{ room.equipment_list|join:", "|default:"—" }}</p>
+</div>
+
+<h2>Расписание</h2>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>Дата</th><th>Время</th><th>Пользователь</th></tr>
+    </thead>
+    <tbody>
+      {% for b in bookings %}
+      <tr>
+        <td>{{ b.date|date:"d.m.Y" }}</td>
+        <td>{{ b.start|time:"H:i" }} – {{ b.end|time:"H:i" }}</td>
+        <td>{{ b.user.username }}</td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="3" class="muted" style="text-align:center;padding:24px">Свободно</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<p style="margin-top:20px">
+  <a class="btn btn-primary" href="{% url 'new' %}?room={{ room.id }}">Забронировать</a>
+</p>
+{% endblock %}
